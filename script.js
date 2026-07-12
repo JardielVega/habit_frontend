@@ -406,51 +406,61 @@
   async function toggleHabit(id, rowEl) {
     const habit = habits.find((h) => String(h.id) === String(id));
     if (!habit) return;
-    const tk = todayKey();
     const wasDone = habit.doneToday;
+    const willBeDone = !wasDone;
     const habitId = habitIdValue(habit.id);
 
     if (wasDone) {
       habit.doneToday = false;
       habit.streak = Math.max(0, habit.streak - 1);
       habit.lastDone = null;
-      renderHabits();
     } else {
       habit.doneToday = true;
       habit.streak += 1;
-      habit.lastDone = tk;
-      renderHabits();
+      habit.lastDone = todayKey();
+    }
+
+    renderHabits();
 
     try {
-        await fetch(`${BACKEND_URL}/habitos/check`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            habito_id: habitId,
-            completado: true,
-            nota_emocional: "Completado desde la interfaz web"
-          })
-        });
-      } catch (e) {
-        console.error("Error al reportar el check al servidor:", e);
-      }
-
-      // ignite animation on the newly-rendered flame + global flame
-      requestAnimationFrame(() => {
-        const newRow = $(`[data-id="${id}"]`);
-        const flame = newRow && newRow.querySelector(".flame-icon");
-        [flame, $("#global-flame")].forEach((f) => {
-          if (!f) return;
-          f.classList.add("ignite");
-          setTimeout(() => f.classList.remove("ignite"), 650);
-        });
+      const response = await fetch(`${BACKEND_URL}/habitos/check`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          habito_id: habitId,
+          completado: willBeDone,
+          nota_emocional: willBeDone ? "Completado desde la interfaz web" : "Desmarcado desde la interfaz web"
+        })
       });
 
-      if (habit.streak > 0 && habit.streak % 7 === 0) {
-        showToast(`¡Racha de ${habit.streak} días en "${habit.name}"!`);
-      } else {
-        showToast("Hábito completado");
+      if (!response.ok) {
+        throw new Error("No se pudo sincronizar el cambio con la nube");
       }
+
+      await loadHabitsServer();
+
+      if (willBeDone) {
+        requestAnimationFrame(() => {
+          const newRow = $(`[data-id="${id}"]`);
+          const flame = newRow && newRow.querySelector(".flame-icon");
+          [flame, $("#global-flame")].forEach((f) => {
+            if (!f) return;
+            f.classList.add("ignite");
+            setTimeout(() => f.classList.remove("ignite"), 650);
+          });
+        });
+
+        if (habit.streak > 0 && habit.streak % 7 === 0) {
+          showToast(`¡Racha de ${habit.streak} días en "${habit.name}"!`);
+        } else {
+          showToast("Hábito completado");
+        }
+      } else {
+        showToast("Hábito desmarcado");
+      }
+    } catch (e) {
+      console.error("Error al reportar el check al servidor:", e);
+      showToast("Error al sincronizar con la nube");
     }
   }
 
