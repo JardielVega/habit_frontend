@@ -402,16 +402,16 @@
       </div>
       
       <div class="modal-body">
-        <div style="margin-bottom: 16px;">
-          <label for="ia-pregunta-input" style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">¿Qué le quieres preguntar a tu Coach?</label>
-          <input type="text" id="ia-pregunta-input" placeholder="Ej: ¿Cómo evito procrastinar esto mañana?" style="width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-md); font-family: inherit; font-size: 13.5px;">
+        <div class="ia-question-block">
+          <label for="ia-pregunta-input" class="ia-question-label">¿Qué le quieres preguntar a tu Coach?</label>
+          <input type="text" id="ia-pregunta-input" class="ia-question-input" placeholder="Ej: ¿Cómo evito procrastinar esto mañana?">
         </div>
         
-        <div id="ia-respuesta-box" class="hidden" style="background: var(--surface-alt); padding: 14px; border-radius: var(--radius-md); border-left: 4px solid var(--accent); margin-top: 16px;">
-          <p style="font-size: 13px; font-weight: 700; margin: 0 0 6px 0; color: var(--accent-dark); display: flex; align-items: center; gap: 6px;">
+        <div id="ia-respuesta-box" class="ia-answer-box hidden">
+          <p class="ia-answer-title">
             <i class="ph-fill ph-sparkle"></i> Consejo de la IA:
           </p>
-          <p id="ia-respuesta-texto" style="font-size: 13px; line-height: 1.5; margin: 0; white-space: pre-line; color: var(--text);"></p>
+          <p id="ia-respuesta-texto" class="ia-answer-text"></p>
         </div>
       </div>
       

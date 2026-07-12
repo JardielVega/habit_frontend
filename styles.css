@@ -655,6 +655,34 @@ input{ font: inherit; }
 }
 
 /* =========================================================
+   IA coach modal
+   ========================================================= */
+.ia-question-block{ margin-bottom: 16px; }
+.ia-question-label{
+  font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;
+}
+.ia-question-input{
+  width: 100%; padding: 10px 14px; border: 1px solid var(--border);
+  border-radius: var(--radius-md); font-family: inherit; font-size: 13.5px;
+  background: var(--surface); color: var(--text);
+}
+.ia-question-input:focus{
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(245,165,36,0.12);
+}
+.ia-answer-box{
+  background: var(--surface-alt); padding: 14px; border-radius: var(--radius-md);
+  border-left: 4px solid var(--accent); margin-top: 16px;
+}
+.ia-answer-title{
+  font-size: 13px; font-weight: 700; margin: 0 0 6px 0; color: var(--accent-dark);
+  display: flex; align-items: center; gap: 6px;
+}
+.ia-answer-text{
+  font-size: 13px; line-height: 1.5; margin: 0; white-space: pre-line; color: var(--text);
+}
+
+/* =========================================================
    Utility / responsive
    ========================================================= */
 .hide-sm{ display: inline; }
@@ -665,6 +693,31 @@ input{ font: inherit; }
   .auth-card{ padding: 30px 22px; }
   .streak-pill-label{ display: none; }
   .hide-sm{ display: none; }
+  .app-shell{ padding: 0 14px 88px; }
+  .topbar{ flex-wrap: wrap; gap: 12px; }
+  .topbar-right{ width: 100%; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .hero-row{ flex-direction: column; align-items: flex-start; gap: 12px; }
+  .page-title{ font-size: 24px; }
+  .progress-card{ width: 100%; justify-content: space-between; }
+  .add-form{ flex-direction: column; gap: 10px; }
+  .icon-picker-trigger{ width: 100%; height: 46px; }
+  .add-form .btn-primary{ width: 100%; }
+  .recs-trigger{ padding: 14px; gap: 10px; }
+  .recs-trigger-left{ align-items: flex-start; }
+  .recs-trigger-arrow{ align-self: flex-end; }
+  .habit-card{ align-items: flex-start; padding: 12px; gap: 10px; flex-wrap: wrap; }
+  .habit-body{ order: 1; flex: 1 1 calc(100% - 96px); min-width: 0; }
+  .habit-name{ white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+  .habit-meta{ flex-wrap: wrap; }
+  .check-circle, .delete-btn{ width: 32px; height: 32px; }
+  .check-circle{ order: 2; margin-left: auto; }
+  .ia-question-label{ font-size: 12.5px; }
+  .modal-panel{ max-height: 90dvh; }
+  .modal-header{ padding: 18px 16px 14px; }
+  .modal-body{ padding: 14px 16px; }
+  .modal-footer{ padding: 14px 16px; }
+  .stats-grid{ grid-template-columns: 1fr; }
+  .profile-menu{ width: min(260px, calc(100vw - 28px)); }
 }
 
 @media (prefers-reduced-motion: reduce){

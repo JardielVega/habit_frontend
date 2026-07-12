@@ -65,6 +65,11 @@
     return div.innerHTML;
   }
 
+  function habitIdValue(id) {
+    const numericId = Number(id);
+    return Number.isFinite(numericId) ? numericId : id;
+  }
+
   function initials(name) {
     if (!name) return "?";
     return name
@@ -100,7 +105,17 @@
       const url = `${BACKEND_URL}/agente/consejo?habito_id=${habitoId}&nombre_habito=${encodeURIComponent(nombreHabito)}&pregunta=${encodeURIComponent(preguntaUsuario)}`;
       
       const response = await fetch(url, { method: "GET" });
-      if (!response.ok) throw new Error("Error en la respuesta de la IA");
+      if (!response.ok) {
+        let detail = "Error en la respuesta de la IA";
+        try {
+          const errorData = await response.json();
+          detail = errorData?.detail || detail;
+        } catch (parseError) {
+          const errorText = await response.text();
+          if (errorText) detail = errorText;
+        }
+        throw new Error(detail);
+      }
       
       const data = await response.json();
       
@@ -236,7 +251,7 @@
       const listaHabitos = Array.isArray(resData) ? resData : (resData.data || []);
 
       habits = listaHabitos.map((h) => ({
-        id: h.id,
+        id: String(h.id),
         name: h.nombre_habito,
         category: h.categoria || "habitos",
         icon: h.icono || "ph-check-circle",
@@ -359,7 +374,7 @@
 
       // 4. Creamos el objeto del hábito local usando el ID de la base de datos
       const habit = {
-        id: idRealDeBD, // 👈 ¡Ya no usamos uid(), usamos el ID de internet!
+        id: String(idRealDeBD), // 👈 ¡Ya no usamos uid(), usamos el ID de internet!
         name: name.trim(),
         category: category || "habitos",
         icon: icon || "ph-check-circle",
@@ -389,10 +404,11 @@
   }
 
   async function toggleHabit(id, rowEl) {
-    const habit = habits.find((h) => h.id === id);
+    const habit = habits.find((h) => String(h.id) === String(id));
     if (!habit) return;
     const tk = todayKey();
     const wasDone = habit.doneToday;
+    const habitId = habitIdValue(habit.id);
 
     if (wasDone) {
       habit.doneToday = false;
@@ -410,7 +426,7 @@
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            habito_id: 1, // Nota: Temporalmente estático hasta enlazar IDs numéricos de BD
+            habito_id: habitId,
             completado: true,
             nota_emocional: "Completado desde la interfaz web"
           })
@@ -440,9 +456,17 @@
 
   function deleteHabit(id, rowEl) {
     const commit = () => {
-      habits = habits.filter((h) => h.id !== id);
+      habits = habits.filter((h) => String(h.id) !== String(id));
       renderHabits();
     };
+
+    const habitId = habitIdValue(id);
+    if (habitId !== null && habitId !== undefined && habitId !== "" && Number.isFinite(Number(habitId))) {
+      fetch(`${BACKEND_URL}/habitos/${habitId}`, { method: "DELETE" }).catch((e) => {
+        console.error("Error al borrar el hábito en el servidor:", e);
+      });
+    }
+
     if (rowEl) {
       rowEl.classList.add("leaving");
       setTimeout(commit, 160);
