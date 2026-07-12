@@ -44,7 +44,7 @@
   /* =========================================================
      State
      ========================================================= */
-  let currentUser = null; // { name, email }
+  let currentUser = null; // { id, name, email }
   let habits = [];
   let selectedIcon = "ph-drop";
 
@@ -151,20 +151,24 @@
     return { ok: true, user };
   }
 
-  function setSession(email) {
-    localStorage.setItem(SESSION_KEY, email);
+  function setSession(user) {
+    localStorage.setItem(SESSION_KEY, JSON.stringify(user));
   }
   function clearSession() {
     localStorage.removeItem(SESSION_KEY);
   }
   function getSession() {
-    return localStorage.getItem(SESSION_KEY);
+    try {
+      return JSON.parse(localStorage.getItem(SESSION_KEY));
+    } catch (e) {
+      return null;
+    }
   }
 
   async function enterApp(user) {
     const displayName = user.name || user.email || "Usuario";
-    currentUser = { ...user, name: displayName, email: user.email };
-    setSession(currentUser.email);
+    currentUser = { ...user, id: user.id || user.usuario_id || null, name: displayName, email: user.email };
+    setSession({ id: currentUser.id, name: currentUser.name, email: currentUser.email });
     $("#avatar-initials").textContent = initials(displayName);
     $("#menu-avatar-initials").textContent = initials(displayName);
     $("#menu-user-name").textContent = displayName;
@@ -194,8 +198,9 @@
      ========================================================= */
   function loadHabits() {
     if (!currentUser) return;
+    const storageKey = currentUser.id || currentUser.email;
     try {
-      const raw = localStorage.getItem(habitsKey(currentUser.email));
+      const raw = localStorage.getItem(habitsKey(storageKey));
       habits = raw ? JSON.parse(raw) : [];
     } catch (e) {
       habits = [];
@@ -218,8 +223,11 @@
 
   async function loadHabitsServer() {
     if (!currentUser) return;
+    if (!currentUser.id) {
+      throw new Error("No se pudo obtener el ID del usuario. Vuelve a iniciar sesión.");
+    }
     try {
-      const response = await fetch(`${BACKEND_URL}/habitos?usuario_id=${encodeURIComponent(currentUser.email)}`);
+      const response = await fetch(`${BACKEND_URL}/habitos?usuario_id=${encodeURIComponent(currentUser.id)}`);
       if (!response.ok) {
         throw new Error("No se pudieron cargar los hábitos");
       }
@@ -327,12 +335,15 @@
     showToast("Guardando hábito en la nube...");
 
     try {
+      if (!currentUser?.id) {
+        throw new Error("No se pudo obtener el ID del usuario. Vuelve a iniciar sesión.");
+      }
       // 2. Enviamos primero el hábito al Backend (FastAPI + Supabase)
       const response = await fetch(`${BACKEND_URL}/habitos`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          usuario_id: currentUser.email, // Vinculado al usuario real logueado
+          usuario_id: currentUser.id, // Vinculado al usuario real logueado
           nombre_habito: name.trim(),
           frecuencia: "diaria"
         })
