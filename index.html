@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rutina — construye tus hábitos</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Phosphor Icons — librería de iconos SVG libre (MIT), sin emojis -->
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ AMBIENT BACKGROUND BLOBS ============ -->
+<div class="ambient" aria-hidden="true">
+  <span class="blob blob-a"></span>
+  <span class="blob blob-b"></span>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCREEN: LOGIN -->
+<!-- ============================================================ -->
+<section id="screen-login" class="screen auth-screen">
+  <div class="auth-wrap">
+
+    <div class="auth-art" aria-hidden="true">
+      <svg viewBox="0 0 420 420" class="auth-illustration">
+        <ellipse cx="210" cy="360" rx="140" ry="18" fill="var(--shadow-soft)"/>
+        <!-- calendar card -->
+        <rect x="95" y="70" width="230" height="230" rx="28" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+        <rect x="95" y="70" width="230" height="56" rx="28" fill="var(--accent-soft)"/>
+        <rect x="95" y="98" width="230" height="28" fill="var(--accent-soft)"/>
+        <circle cx="140" cy="98" r="7" fill="var(--accent)"/>
+        <circle cx="280" cy="98" r="7" fill="var(--accent)"/>
+        <!-- checklist rows -->
+        <g>
+          <rect x="122" y="150" width="176" height="24" rx="12" fill="var(--surface-alt)"/>
+          <circle cx="136" cy="162" r="9" fill="var(--success)"/>
+          <path d="M131 162l4 4 8-8" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="154" y="157" width="110" height="10" rx="5" fill="var(--border)"/>
+        </g>
+        <g>
+          <rect x="122" y="186" width="176" height="24" rx="12" fill="var(--surface-alt)"/>
+          <circle cx="136" cy="198" r="9" fill="var(--success)"/>
+          <path d="M131 198l4 4 8-8" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="154" y="193" width="90" height="10" rx="5" fill="var(--border)"/>
+        </g>
+        <g>
+          <rect x="122" y="222" width="176" height="24" rx="12" fill="var(--surface-alt)"/>
+          <circle cx="136" cy="234" r="9" fill="none" stroke="var(--border)" stroke-width="2.4"/>
+          <rect x="154" y="229" width="130" height="10" rx="5" fill="var(--border)"/>
+        </g>
+        <!-- flame -->
+        <g transform="translate(275,255)">
+          <path d="M0 40c-16 0-28-11-28-27C-28-6-8-24 4-42c2 14 12 18 12 30 6-4 8-11 8-16 10 8 16 20 16 30 0 16-13 28-30 28-6 0-10-4-10-4z" fill="var(--flame-2)"/>
+          <path d="M-2 34c-9 0-16-6-16-15 0-9 8-18 14-27 1 8 7 10 7 17 4-2 5-6 5-9 6 5 9 12 9 17 0 9-8 17-19 17z" fill="var(--flame-1)"/>
+        </g>
+        <rect x="150" y="330" width="120" height="14" rx="7" fill="var(--surface-alt)"/>
+      </svg>
+    </div>
+
+    <div class="auth-card">
+      <div class="brand">
+        <span class="brand-mark"><i class="ph-fill ph-fire"></i></span>
+        <span class="brand-name">Rutina</span>
+      </div>
+
+      <h1 class="auth-title">Bienvenido de nuevo</h1>
+      <p class="auth-subtitle">Inicia sesión para seguir con tu racha</p>
+
+      <form id="login-form" class="auth-form" novalidate>
+        <label class="field">
+          <span class="field-label">Correo electrónico</span>
+          <span class="field-control">
+            <i class="ph ph-envelope-simple"></i>
+            <input type="email" id="login-email" placeholder="tú@correo.com" autocomplete="email" required>
+          </span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Contraseña</span>
+          <span class="field-control">
+            <i class="ph ph-lock-simple"></i>
+            <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password" required minlength="4">
+            <button type="button" class="field-toggle" data-toggle-password="login-password" aria-label="Mostrar contraseña">
+              <i class="ph ph-eye"></i>
+            </button>
+          </span>
+        </label>
+
+        <div class="field-row">
+          <label class="checkbox">
+            <input type="checkbox" id="login-remember">
+            <span class="checkbox-box"><i class="ph-bold ph-check"></i></span>
+            Recordarme
+          </label>
+        </div>
+
+        <p id="login-error" class="form-error hidden"></p>
+
+        <button type="submit" class="btn-primary btn-block">
+          Iniciar sesión
+          <i class="ph-bold ph-arrow-right"></i>
+        </button>
+      </form>
+
+      <p class="auth-switch">¿No tienes cuenta? <button type="button" data-goto="screen-register">Crear una cuenta</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SCREEN: REGISTER -->
+<!-- ============================================================ -->
+<section id="screen-register" class="screen auth-screen hidden">
+  <div class="auth-wrap auth-wrap-reverse">
+
+    <div class="auth-card">
+      <div class="brand">
+        <span class="brand-mark"><i class="ph-fill ph-fire"></i></span>
+        <span class="brand-name">Rutina</span>
+      </div>
+
+      <h1 class="auth-title">Crea tu cuenta</h1>
+      <p class="auth-subtitle">Empieza a construir hábitos que perduran</p>
+
+      <form id="register-form" class="auth-form" novalidate>
+        <label class="field">
+          <span class="field-label">Nombre</span>
+          <span class="field-control">
+            <i class="ph ph-user"></i>
+            <input type="text" id="register-name" placeholder="Tu nombre" autocomplete="name" required>
+          </span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Correo electrónico</span>
+          <span class="field-control">
+            <i class="ph ph-envelope-simple"></i>
+            <input type="email" id="register-email" placeholder="tú@correo.com" autocomplete="email" required>
+          </span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Contraseña</span>
+          <span class="field-control">
+            <i class="ph ph-lock-simple"></i>
+            <input type="password" id="register-password" placeholder="Mínimo 4 caracteres" autocomplete="new-password" required minlength="4">
+            <button type="button" class="field-toggle" data-toggle-password="register-password" aria-label="Mostrar contraseña">
+              <i class="ph ph-eye"></i>
+            </button>
+          </span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Confirmar contraseña</span>
+          <span class="field-control">
+            <i class="ph ph-lock-simple"></i>
+            <input type="password" id="register-password2" placeholder="Repite tu contraseña" autocomplete="new-password" required minlength="4">
+          </span>
+        </label>
+
+        <p id="register-error" class="form-error hidden"></p>
+
+        <button type="submit" class="btn-primary btn-block">
+          Crear cuenta
+          <i class="ph-bold ph-arrow-right"></i>
+        </button>
+      </form>
+
+      <p class="auth-switch">¿Ya tienes cuenta? <button type="button" data-goto="screen-login">Inicia sesión</button></p>
+    </div>
+
+    <div class="auth-art" aria-hidden="true">
+      <svg viewBox="0 0 420 420" class="auth-illustration">
+        <ellipse cx="210" cy="360" rx="140" ry="18" fill="var(--shadow-soft)"/>
+        <circle cx="210" cy="190" r="130" fill="var(--accent-soft)"/>
+        <!-- plant growth = building habits -->
+        <rect x="150" y="260" width="120" height="70" rx="16" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+        <path d="M210 260c0-40 -30-40 -30-80 0-22 15-40 30-46 15 6 30 24 30 46 0 40-30 40-30 80z" fill="var(--success)"/>
+        <path d="M210 232c0-24 22-24 22-52" stroke="var(--success)" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M210 214c0-18 -18-18 -18-40" stroke="var(--success)" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <!-- stars / sparkle -->
+        <g fill="var(--accent)">
+          <path d="M312 120l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+          <path d="M100 150l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+        </g>
+        <rect x="150" y="330" width="120" height="14" rx="7" fill="var(--surface-alt)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SCREEN: DASHBOARD -->
+<!-- ============================================================ -->
+<section id="screen-app" class="screen hidden">
+  <div class="app-shell">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand-mark brand-mark-sm"><i class="ph-fill ph-fire"></i></span>
+        <span class="brand-name">Rutina</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="streak-pill" id="global-streak-pill">
+          <span class="flame-icon flame-sm" id="global-flame">
+            <i class="ph-fill ph-fire"></i>
+          </span>
+          <span id="global-streak-count">0</span>
+          <span class="streak-pill-label">días seguidos</span>
+        </div>
+
+        <button class="icon-btn" id="theme-toggle-btn" aria-label="Cambiar tema">
+          <i class="ph ph-moon"></i>
+        </button>
+
+        <div class="profile-menu-wrap">
+          <button class="avatar-btn" id="profile-btn" aria-haspopup="true" aria-expanded="false">
+            <span class="avatar" id="avatar-initials">R</span>
+            <i class="ph-bold ph-caret-down avatar-caret"></i>
+          </button>
+
+          <div class="profile-menu hidden" id="profile-menu" role="menu">
+            <div class="profile-menu-header">
+              <span class="avatar avatar-lg" id="menu-avatar-initials">R</span>
+              <div>
+                <p class="profile-menu-name" id="menu-user-name">Invitado</p>
+                <p class="profile-menu-email" id="menu-user-email">—</p>
+              </div>
+            </div>
+            <div class="profile-menu-divider"></div>
+            <button class="profile-menu-item" data-action="open-profile">
+              <i class="ph ph-user-circle"></i> Ver perfil
+            </button>
+            <button class="profile-menu-item" data-action="open-stats">
+              <i class="ph ph-chart-bar"></i> Mis estadísticas
+            </button>
+            <button class="profile-menu-item" data-action="open-settings">
+              <i class="ph ph-gear-six"></i> Preferencias
+            </button>
+            <button class="profile-menu-item" data-action="open-help">
+              <i class="ph ph-question"></i> Ayuda
+            </button>
+            <div class="profile-menu-divider"></div>
+            <button class="profile-menu-item profile-menu-item-danger" data-action="logout">
+              <i class="ph ph-sign-out"></i> Cerrar sesión
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+
+      <!-- Greeting + progress -->
+      <section class="hero-row">
+        <div>
+          <p class="eyebrow" id="today-date"></p>
+          <h1 class="page-title" id="greeting-title">Hola</h1>
+        </div>
+
+        <div class="progress-card">
+          <svg width="64" height="64" viewBox="0 0 64 64" class="progress-ring-svg">
+            <circle cx="32" cy="32" r="27" fill="none" stroke="var(--border)" stroke-width="6"/>
+            <circle id="progress-ring" cx="32" cy="32" r="27" fill="none" stroke="var(--accent)" stroke-width="6"
+                    stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="169.6"
+                    transform="rotate(-90 32 32)" class="progress-ring-fg"/>
+          </svg>
+          <div>
+            <p class="progress-count" id="progress-label">0/0</p>
+            <p class="progress-caption">completados hoy</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Add habit -->
+      <form id="add-form" class="add-form">
+        <button type="button" id="icon-picker-btn" class="icon-picker-trigger" aria-label="Elegir icono">
+          <i class="ph ph-drop" id="selected-icon-preview"></i>
+        </button>
+        <input
+          id="habit-input"
+          type="text"
+          placeholder="Añadir un hábito, p. ej. Leer 10 páginas"
+          maxlength="60"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn-primary">
+          <i class="ph-bold ph-plus"></i>
+          <span class="hide-sm">Añadir</span>
+        </button>
+
+        <div class="icon-picker hidden" id="icon-picker">
+          <button type="button" class="icon-option" data-icon="ph-drop"><i class="ph ph-drop"></i></button>
+          <button type="button" class="icon-option" data-icon="ph-book-open"><i class="ph ph-book-open"></i></button>
+          <button type="button" class="icon-option" data-icon="ph-barbell"><i class="ph ph-barbell"></i></button>
+          <button type="button" class="icon-option" data-icon="ph-brain"><i class="ph ph-brain"></i></button>
+          <button type="button" class="icon-option" data-icon="ph-moon-stars"><i class="ph ph-moon-stars"></i></button>
+          <button type="button" class="icon-option" data-icon="ph-heart"><i class="ph ph-heart"></i></button>
+          <button type="button" class="icon-option" data-icon="ph-briefcase"><i class="ph ph-briefcase"></i></button>
+          <button type="button" class="icon-option" data-icon="ph-piggy-bank"><i class="ph ph-piggy-bank"></i></button>
+          <button type="button" class="icon-option" data-icon="ph-users-three"><i class="ph ph-users-three"></i></button>
+          <button type="button" class="icon-option" data-icon="ph-leaf"><i class="ph ph-leaf"></i></button>
+          <button type="button" class="icon-option" data-icon="ph-pencil-simple"><i class="ph ph-pencil-simple"></i></button>
+          <button type="button" class="icon-option" data-icon="ph-sun"><i class="ph ph-sun"></i></button>
+        </div>
+      </form>
+
+      <!-- Recommendations trigger -->
+      <button id="open-recs-btn" class="recs-trigger">
+        <span class="recs-trigger-left">
+          <span class="recs-trigger-icon"><i class="ph-fill ph-sparkle"></i></span>
+          <span>
+            <span class="recs-trigger-title">Solicitar recomendaciones</span>
+            <span class="recs-trigger-caption">Sugerencias de hábitos que aún no sigues</span>
+          </span>
+        </span>
+        <i class="ph ph-arrow-right recs-trigger-arrow"></i>
+      </button>
+
+      <!-- Habit list -->
+      <section>
+        <div class="section-heading">
+          <h2>Hoy</h2>
+          <span id="count-label"></span>
+        </div>
+        <ul id="habit-list" class="habit-list"></ul>
+
+        <div id="empty-state" class="empty-state hidden">
+          <div class="empty-illustration">
+            <i class="ph ph-check-circle"></i>
+          </div>
+          <p class="empty-title">Todavía no hay hábitos</p>
+          <p class="empty-caption">Añade uno arriba o pide recomendaciones para empezar.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- MODAL: RECOMMENDATIONS -->
+<!-- ============================================================ -->
+<div id="recs-modal" class="modal hidden">
+  <div class="modal-backdrop" id="recs-backdrop"></div>
+  <div class="modal-align">
+    <div class="modal-panel" id="recs-panel">
+      <div class="modal-header">
+        <div>
+          <h3>Recomendaciones</h3>
+          <p>Basadas en lo que ya sigues</p>
+        </div>
+        <button class="icon-btn" id="close-recs-btn" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
+      </div>
+      <div id="recs-list" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="shuffle-recs-btn" class="btn-secondary btn-block">
+          <i class="ph ph-shuffle"></i> Otras sugerencias
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- MODAL: PROFILE / STATS / SETTINGS / HELP (shared shell) -->
+<!-- ============================================================ -->
+<div id="info-modal" class="modal hidden">
+  <div class="modal-backdrop" id="info-backdrop"></div>
+  <div class="modal-align">
+    <div class="modal-panel" id="info-panel">
+      <div class="modal-header">
+        <div>
+          <h3 id="info-title">Perfil</h3>
+          <p id="info-subtitle"></p>
+        </div>
+        <button class="icon-btn" id="close-info-btn" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
+      </div>
+      <div id="info-body" class="modal-body"></div>
+    </div>
+  </div>
+</div>
+
+<div id="ia-modal" class="modal hidden">
+  <div class="modal-backdrop" id="ia-backdrop"></div>
+  <div class="modal-align">
+    <div class="modal-panel" id="ia-panel">
+      <div class="modal-header">
+        <div>
+          <h3>Coach de IA Inteligente</h3>
+          <p id="ia-habit-subtitle">Consultando sobre tu hábito</p>
+        </div>
+        <button class="icon-btn" id="close-ia-btn" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
+      </div>
+      
+      <div class="modal-body">
+        <div style="margin-bottom: 16px;">
+          <label for="ia-pregunta-input" style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">¿Qué le quieres preguntar a tu Coach?</label>
+          <input type="text" id="ia-pregunta-input" placeholder="Ej: ¿Cómo evito procrastinar esto mañana?" style="width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-md); font-family: inherit; font-size: 13.5px;">
+        </div>
+        
+        <div id="ia-respuesta-box" class="hidden" style="background: var(--surface-alt); padding: 14px; border-radius: var(--radius-md); border-left: 4px solid var(--accent); margin-top: 16px;">
+          <p style="font-size: 13px; font-weight: 700; margin: 0 0 6px 0; color: var(--accent-dark); display: flex; align-items: center; gap: 6px;">
+            <i class="ph-fill ph-sparkle"></i> Consejo de la IA:
+          </p>
+          <p id="ia-respuesta-texto" style="font-size: 13px; line-height: 1.5; margin: 0; white-space: pre-line; color: var(--text);"></p>
+        </div>
+      </div>
+      
+      <div class="modal-footer">
+        <button id="enviar-pregunta-ia-btn" class="btn-primary btn-block">
+          <i class="ph ph-paper-plane-right"></i> Obtener Consejo Personalizado
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast hidden">
+  <i class="ph-fill ph-fire toast-icon"></i>
+  <span id="toast-message"></span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
